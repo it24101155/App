@@ -1,0 +1,109 @@
+{
+  "info": {
+    "_postman_id": "review-system-api-id",
+    "name": "Review & Feedback System",
+    "description": "API requests for Review & Feedback Management module.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public - Get Product Reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/reviews/product/PRODUCT_ID_HERE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "reviews", "product", "PRODUCT_ID_HERE"]
+        },
+        "description": "Anyone can see approved reviews for a product."
+      },
+      "response": []
+    },
+    {
+      "name": "User - Submit Review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{USER_TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"64d1f2a5...\",\n  \"rating\": 5,\n  \"comment\": \"Exceptional quality!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/reviews",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "reviews"]
+        },
+        "description": "Requires user login."
+      },
+      "response": []
+    },
+    {
+      "name": "Admin - Moderate Review",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ADMIN_TOKEN}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"approved\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/reviews/REVIEW_ID_HERE/moderate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "reviews", "REVIEW_ID_HERE", "moderate"]
+        },
+        "description": "Only admins can approve/reject."
+      },
+      "response": []
+    },
+    {
+      "name": "Owner/Admin - Delete Review",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{USER_TOKEN_OR_ADMIN}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/reviews/REVIEW_ID_HERE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "reviews", "REVIEW_ID_HERE"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
